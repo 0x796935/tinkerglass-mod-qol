@@ -1,4 +1,4 @@
-// Unit tests for mods/qol/rules.h and mods/qol/mod.json consistency.
+// Unit tests for rules.h and mod.json consistency.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync, rmSync } from "node:fs";

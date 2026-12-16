@@ -1,5 +1,5 @@
 /*
- * rules.h — pure decision logic for mods/qol (host-testable, no DJI/Android deps).
+ * rules.h — pure decision logic for the qol mod (host-testable, no DJI/Android deps).
  *
  * Keeps every notification filter, safety allowlist, OSD widget classifier,
  * diopter-popup matcher, and armed double-tap gate in pure C so the host tests
@@ -32,7 +32,7 @@ enum {
     QOL_LOG_DEBUG         = 1u << 13,
 };
 
-/* Stock DJI notification IDs owned by mods/analog (stock_ui.c) — never touch them here */
+/* Stock DJI notification IDs owned by the analog mod (stock_ui.c) — never touch them here */
 #define QOL_NOTE_ANALOG_CONNECTING_KIND  6
 #define QOL_NOTE_ANALOG_CONNECTING_CODE  16
 #define QOL_NOTE_ANALOG_FAILED_KIND      8
@@ -166,7 +166,7 @@ static inline int qol_note_hidden_ex(unsigned cfg, int source, int kind, int cod
                                      const char *line, const char *toast,
                                      const qol_note_id *id_tbl, int id_ntbl)
 {
-    /* Never interfere with mods/analog's own connection/no-signal hooks */
+    /* Never interfere with the analog mod's own connection/no-signal hooks */
     if ((kind == QOL_NOTE_ANALOG_CONNECTING_KIND && code == QOL_NOTE_ANALOG_CONNECTING_CODE) ||
         (kind == QOL_NOTE_ANALOG_FAILED_KIND && code == QOL_NOTE_ANALOG_FAILED_CODE))
         return 0;

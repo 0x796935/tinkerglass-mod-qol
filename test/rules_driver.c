@@ -1,4 +1,4 @@
-/* Host unit test for mods/qol/rules.h (using real fw 01.00.1600 strings & classes) */
+/* Host unit test for rules.h (using real fw 01.00.1600 strings & classes) */
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -79,7 +79,7 @@ static void test_notifications(void)
     assert(qol_note_hidden(ALL_NOTE, 1, 9, 5, 2, "Returning Home (RTH)", "") == 0);
     assert(qol_note_hidden(ALL_NOTE, 1, 9, 6, 2, "Failsafe activated", "") == 0);
 
-    /* mods/analog's own notifications (6, 16) and (8, 12) are NEVER touched */
+    /* the analog mod's own notifications (6, 16) and (8, 12) are NEVER touched */
     assert(qol_note_hidden(ALL_NOTE, 0, 6, 16, 1, "Camera calibration error", "") == 0);
     assert(qol_note_hidden(ALL_NOTE, 0, 8, 12, 1, "No SD Card", "") == 0);
 }

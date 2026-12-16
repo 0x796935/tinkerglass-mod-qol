@@ -6,7 +6,7 @@
  *     DuNotificationViewToast_PopUpWithNotification via RTLD_NEXT to hide selected
  *     non-critical banners/toasts (camera/vision/gimbal calibration notices, advisory
  *     warning zones, SD card nags, low-power mode). High-severity alerts (level >= 3),
- *     safety/flight/airspace-enforcement notices, and mods/analog's own notifications
+ *     safety/flight/airspace-enforcement notices, and the analog mod's own notifications
  *     are never suppressed. Notification filters default to off.
  *   - Selective stock DJI OSD & phantom diopter hider: walks DuOSDView, DuOSDOALayer,
  *     DuOSDRecordAndCapture, DuOSDRecordIndicators, root, and GlobalDialogLayer on the
@@ -17,7 +17,7 @@
  *     for VstManager/VirtualLvManager toggles (doubletap.h) using DuOSDgCommonStatus's
  *     armed state plus a 5 s post-disarm grace period. Closing Real View always passes.
  *   - Keep goggles awake: holds MxPowerManagementIdleManager busy while enabled and
- *     releases it cleanly when disabled (matching mods/analog/stock_ui.c).
+ *     releases it cleanly when disabled (matching the analog mod's stock_ui.c).
  *
  * Every subsystem resolves its symbols independently and degrades gracefully if any
  * symbol is absent. Every exported wrapper checks active() so child processes that
@@ -312,7 +312,7 @@ static void walk_diopter(void *root, unsigned cfg, int seen[SUPP_MAX])
     }
 }
 
-/* ---- Stay awake (UI thread, mirrors mods/analog/stock_ui.c) --------------- */
+/* ---- Stay awake (UI thread, mirrors the analog mod's stock_ui.c) --------------- */
 enum { IDLE_ACTIVE = 0, IDLE_SCREENSAVER = 1, IDLE_BUSY = 3, IDLE_AWAY = 4 };
 static int g_awake_held;
 
