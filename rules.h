@@ -69,6 +69,14 @@ static const qol_cfg_spec QOL_CFG_SPECS[] = {
 };
 #define QOL_NCFG ((int)(sizeof QOL_CFG_SPECS / sizeof QOL_CFG_SPECS[0]))
 
+static inline unsigned qol_defaults(void)
+{
+    unsigned mask = 0u;
+    for (int i = 0; i < QOL_NCFG; i++)
+        if (QOL_CFG_SPECS[i].def) mask |= QOL_CFG_SPECS[i].bit;
+    return mask;
+}
+
 /* Optional language-independent exact (source, kind, code) match table.
  * Populated as verified firmware 01.00.1600 IDs are collected via log_debug=1. */
 typedef struct {

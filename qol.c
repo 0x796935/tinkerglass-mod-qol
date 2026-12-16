@@ -464,15 +464,20 @@ static void patch_double_tap(void)
 
 /* ---- Config & Lifecycle --------------------------------------------------- */
 
-static unsigned read_cfg(void)
+/* One config-file revision for all keys; `fallback` is kept if it cannot be read. */
+static unsigned read_cfg(unsigned fallback)
 {
-    unsigned mask = 0u;
+    const char *keys[QOL_NCFG];
+    char vals[QOL_NCFG][16];
+    char *out[QOL_NCFG];
     for (int i = 0; i < QOL_NCFG; i++) {
-        char v[16] = "";
-        const int got = H->cfg_get(NULL, QOL_CFG_SPECS[i].key, v, sizeof v);
-        const int on = got > 0 ? (v[0] != '0') : QOL_CFG_SPECS[i].def;
-        if (on) mask |= QOL_CFG_SPECS[i].bit;
+        keys[i] = QOL_CFG_SPECS[i].key;
+        out[i] = vals[i];
     }
+    if (H->cfg_get_many(NULL, QOL_NCFG, keys, out, sizeof vals[0]) < 0) return fallback;
+    unsigned mask = 0u;
+    for (int i = 0; i < QOL_NCFG; i++)
+        if (vals[i][0] != '0') mask |= QOL_CFG_SPECS[i].bit;
     return mask;
 }
 
@@ -542,7 +547,7 @@ static void *late_init(void *arg)
 EXPORT void tg_mod_changed(int what)
 {
     if (!(what & TG_CHANGED_CONFIG) || !H) return;
-    const unsigned next = read_cfg();
+    const unsigned next = read_cfg(cfg_now());
     const unsigned prev = __atomic_exchange_n(&g_cfg, next, __ATOMIC_RELAXED);
     if (next == prev) return;
     TG_LOG(H, TG_INFO, "qol config updated: 0x%x -> 0x%x", prev, next);
@@ -553,7 +558,7 @@ EXPORT void tg_mod_changed(int what)
 EXPORT int tg_mod_init(const tg_host *host)
 {
     H = host;
-    __atomic_store_n(&g_cfg, read_cfg(), __ATOMIC_RELAXED);
+    __atomic_store_n(&g_cfg, read_cfg(qol_defaults()), __ATOMIC_RELAXED);
     if (dlsym(RTLD_DEFAULT, DT_SYM_VST_INSTANCE)) patch_double_tap();
     pthread_t th;
     pthread_attr_t a;
